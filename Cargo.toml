@@ -1,0 +1,7 @@
+[workspace]
+members = ["crates/chess-core", "crates/chess-ai", "crates/chess-app"]
+default-members = ["crates/chess-app"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
