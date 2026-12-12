@@ -2,3 +2,8 @@
 name = "chess-ai"
 version = "0.1.0"
 edition.workspace = true
+
+[dependencies]
+reqwest = { version = "0.13.5", features = ["blocking", "json"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
