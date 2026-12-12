@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rusty Chess — Rust Desktop Chess &amp; LLM Benchmark</title>
+  <style>
+    :root {
+      --bg: #181512;
+      --surface: #231e1a;
+      --surface-alt: #2c2621;
+      --border: #3d342c;
+      --text: #f3ede4;
+      --muted: #b8aa99;
+      --light-sq: #f0d9b5;
+      --dark-sq: #b58863;
+      --accent: #e0a94f;
+      --green: #5ac878;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #2a2119 0%, var(--bg) 58%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--light-sq);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, rgba(181, 136, 99, 0.16), rgba(44, 38, 33, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.25rem 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--light-sq);
+    }
+
+    h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      letter-spacing: -0.02em;
+      color: #fffaf2;
+    }
+
+    .lead {
+      margin: 0 0 1.4rem;
+      max-width: 72ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      border-color: var(--dark-sq);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--dark-sq);
+      border-color: var(--light-sq);
+      color: #16120f;
+    }
+
+    h2 {
+      margin: 2.25rem 0 0.9rem;
+      font-size: 1.35rem;
+      color: var(--light-sq);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.05rem;
+      color: #fff6ea;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .doc-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: border-color 0.12s ease, transform 0.12s ease;
+    }
+
+    .doc-card:hover {
+      border-color: var(--dark-sq);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .doc-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .step strong {
+      display: block;
+      color: var(--light-sq);
+      font-size: 0.86rem;
+    }
+
+    .arrow {
+      color: var(--dark-sq);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    pre {
+      background: #120f0d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      color: #ede4d8;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">Rust 2024 Edition</span>
+        <span class="badge">shakmaty + eframe/egui</span>
+        <span class="badge">DeepSeek Chat Completions</span>
+        <span class="badge">Stockfish UCI Benchmark</span>
+      </div>
+      <h1>Rusty Chess</h1>
+      <p class="lead">
+        A decoupled Rust chess application pairing strict FIDE rule enforcement and an interactive
+        vector GUI with a DeepSeek UCI opponent, deterministic local fallback, and reproducible
+        prompt-engineering benchmarks.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="doc/chess_core/index.html">Browse Rustdoc API</a>
+        <a class="btn" href="https://github.com/Tuizi233/rusty-chess">GitHub Repository</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Rustdoc API Reference</h2>
+      <div class="grid">
+        <a class="card doc-card" href="doc/chess_core/index.html">
+          <div>
+            <h3><code>chess_core</code></h3>
+            <p>Game state, lossless six-field FEN parsing, repetition history, and FIDE draw claims.</p>
+          </div>
+          <span class="doc-link">Open crate docs &rarr;</span>
+        </a>
+        <a class="card doc-card" href="doc/chess_ai/index.html">
+          <div>
+            <h3><code>chess_ai</code></h3>
+            <p>Unified local &amp; DeepSeek move selection, prompt builders, UCI validation, and fallback reasons.</p>
+          </div>
+          <span class="doc-link">Open crate docs &rarr;</span>
+        </a>
+        <a class="card doc-card" href="doc/chess_app/index.html">
+          <div>
+            <h3><code>chess_app</code></h3>
+            <p>Headless <code>GameController</code> turn coordinator, demo presets, and vector piece renderer.</p>
+          </div>
+          <span class="doc-link">Open crate docs &rarr;</span>
+        </a>
+        <a class="card doc-card" href="doc/chess_bench/index.html">
+          <div>
+            <h3><code>chess_bench</code></h3>
+            <p>Reproducible 10-position benchmark CLI for prompt comparison and UCI Stockfish evaluation.</p>
+          </div>
+          <span class="doc-link">Open binary docs &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Workspace Architecture</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Rule Authority (<code>chess-core</code>)</h3>
+          <p>
+            Owns the canonical board via <code>shakmaty</code>, enforces legal moves (castling,
+            en passant, promotions), checks threefold/fivefold repetition and 50/75-move rules,
+            and verifies intended-move draw claims on clones without altering history.
+          </p>
+        </div>
+        <div class="card">
+          <h3>AI &amp; Fallback (<code>chess-ai</code>)</h3>
+          <p>
+            Reads <code>DEEPSEEK_API_KEY</code> from the environment, enforces strict lowercase UCI
+            output against the snapshot's <code>legal_moves</code>, and falls back deterministically
+            to a legal local move on timeout, HTTP error, missing key, or illegal candidate.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Desktop UI (<code>chess-app</code>)</h3>
+          <p>
+            Draws crisp vector pieces with <code>egui::Painter</code>, runs AI calls asynchronously
+            with generation guards against stale replies, and exposes demo FEN presets, timeout
+            simulation, and intended-move draw claims.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>FEN-to-Move Safety Pipeline</h2>
+      <div class="pipeline">
+        <div class="step">
+          <strong>1. Snapshot</strong>
+          6-field FEN + <code>legal_moves</code>
+        </div>
+        <span class="arrow">&rarr;</span>
+        <div class="step">
+          <strong>2. DeepSeek Request</strong>
+          <code>FenOnly</code> or <code>FenAndLegalMoves</code>
+        </div>
+        <span class="arrow">&rarr;</span>
+        <div class="step">
+          <strong>3. UCI Gate</strong>
+          Format &amp; legality check
+        </div>
+        <span class="arrow">&rarr;</span>
+        <div class="step">
+          <strong>4. Board / Fallback</strong>
+          Apply move or <code>LocalFallback</code>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Benchmark &amp; Quick Start</h2>
+      <pre><code># Launch the desktop GUI
+cargo run --locked -p chess-app
+
+# Run workspace tests, clippy, and doc checks
+cargo test --locked --workspace
+cargo clippy --locked --workspace --all-targets -- -D warnings
+
+# Run the P01-P10 prompt benchmark (mock or live with DEEPSEEK_API_KEY)
+cargo run --locked -p chess-app --bin chess_bench -- --mode mock --trials 3</code></pre>
+    </section>
+
+    <footer>
+      <span>Rusty Chess &middot; Rust 2024 Workspace</span>
+      <span><a href="https://github.com/Tuizi233/rusty-chess">github.com/Tuizi233/rusty-chess</a></span>
+    </footer>
+  </main>
+</body>
+</html>
