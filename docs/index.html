@@ -213,6 +213,54 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     }
 
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      margin-top: 0.9rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      color: var(--light-sq);
+      background: var(--surface-alt);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-val {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .note {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
     footer {
       margin-top: 3rem;
       padding-top: 1.25rem;
@@ -334,6 +382,74 @@
           Apply move or <code>LocalFallback</code>
         </div>
       </div>
+    </section>
+
+    <section>
+      <h2>Live Benchmark Snapshot</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="metric-val">100.0%</div>
+          <h3>Conditional Legality (<code>FenAndLegalMoves</code>)</h3>
+          <p>28/28 valid responses with 0 format errors and 0 illegal moves (vs. 27/29, 93.1% for <code>FenOnly</code>).</p>
+        </div>
+        <div class="card">
+          <div class="metric-val">3/3</div>
+          <h3>Mate-in-One (<code>P09</code>)</h3>
+          <p>Both <code>FenOnly</code> and <code>FenAndLegalMoves</code> found <code>a1a8</code> on every trial.</p>
+        </div>
+        <div class="card">
+          <div class="metric-val">93.2 vs. 417.9</div>
+          <h3>ACPL vs. Random Baseline</h3>
+          <p><code>FenOnly</code> achieved 66.7% Stockfish 19 best-move agreement (93.2 ACPL) vs. 3.3% (417.9 ACPL) for <code>RandomLocal</code>.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Group</th>
+              <th class="num">First-Try Legal</th>
+              <th class="num">Conditional Legality</th>
+              <th class="num">Fallbacks</th>
+              <th class="num">Median Latency</th>
+              <th class="num">Best Matches</th>
+              <th class="num">ACPL (CP Samples)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>FenOnly</code></td>
+              <td class="num">27/30 (90.0%)</td>
+              <td class="num">27/29 (93.1%)</td>
+              <td class="num">3</td>
+              <td class="num">675.0 ms</td>
+              <td class="num">18/27 (66.7%)</td>
+              <td class="num">93.2 (24)</td>
+            </tr>
+            <tr>
+              <td><code>FenAndLegalMoves</code></td>
+              <td class="num">28/30 (93.3%)</td>
+              <td class="num">28/28 (100.0%)</td>
+              <td class="num">2</td>
+              <td class="num">721.0 ms</td>
+              <td class="num">15/28 (53.6%)</td>
+              <td class="num">198.8 (25)</td>
+            </tr>
+            <tr>
+              <td><code>RandomLocal</code></td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">&mdash;</td>
+              <td class="num">1/30 (3.3%)</td>
+              <td class="num">417.9 (26)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Measured with <code>deepseek-flash</code> across 60 live requests (<code>P01</code>&ndash;<code>P10</code>, 3 trials, 8000 ms timeout) and scored by <code>Stockfish 19</code> at depth 15. All fallback events in <code>FenAndLegalMoves</code> were transport <code>ServiceError</code>s; both illegal candidates in <code>FenOnly</code> were <code>b1c3</code> hallucinations on <code>P10</code>.
+      </p>
     </section>
 
     <section>

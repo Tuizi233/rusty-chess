@@ -82,6 +82,18 @@ cargo run --locked -p chess-app --bin chess_bench -- --replay "experiments/live/
 
 See [experiments/README.md](experiments/README.md) for suite details and output schemas (`samples.jsonl`, `prompt_comparison.csv`, `prompt_comparison.md`, and `stockfish.csv`).
 
+### Live Results (`deepseek-flash` vs. `Stockfish 19`, Depth 15)
+
+Recorded across 60 live requests (`P01`–`P10`, 3 trials per prompt, 8000 ms timeout) in [experiments/live/run_1797095026391944200_17016/prompt_comparison.md](experiments/live/run_1797095026391944200_17016/prompt_comparison.md):
+
+| Group | First-Try Legal | Conditional Legality | Fallbacks | Median Latency | Best Matches | ACPL (CP Samples) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `FenOnly` | 27/30 (90.0%) | 27/29 (93.1%) | 3 (1 service, 2 illegal `b1c3`) | 675.0 ms (mean 864.2 ms) | 18/27 (66.7%) | 93.2 (24) |
+| `FenAndLegalMoves` | 28/30 (93.3%) | 28/28 (100.0%) | 2 (2 service, 0 invalid/illegal) | 721.0 ms (mean 1013.2 ms) | 15/28 (53.6%) | 198.8 (25) |
+| `RandomLocal` | — | — | — | — | 1/30 (3.3%) | 417.9 (26) |
+
+Both prompts scored `3/3` (`100.0%`) on `P09` mate-in-one (`a1a8`). Providing the legal UCI list eliminated formatting and illegal-candidate hallucinations completely (`100.0%` conditional legality vs. `93.1%` for `FenOnly`).
+
 ## Documentation & Specifications
 
 - **Project Site & Rustdoc (GitHub Pages)**: <https://tuizi233.github.io/rusty-chess/>
