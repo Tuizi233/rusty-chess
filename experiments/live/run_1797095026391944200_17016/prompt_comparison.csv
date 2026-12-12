@@ -1,0 +1,61 @@
+position_id,label,prompt_style,trial,random_uci,uci,source,first_try_legal,fallback_reason,latency_ms,raw_response,fen
+P01,opening_after_e4,FenOnly,1,b7b6,e7e5,DeepSeek,true,,732,e7e5,rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+P01,opening_after_e4,FenAndLegalMoves,1,b7b6,e7e5,DeepSeek,true,,663,e7e5,rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+P01,opening_after_e4,FenAndLegalMoves,2,h7h5,e7e5,DeepSeek,true,,753,e7e5,rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+P01,opening_after_e4,FenOnly,2,h7h5,e7e5,DeepSeek,true,,636,e7e5,rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+P01,opening_after_e4,FenOnly,3,c7c6,e7e5,DeepSeek,true,,1002,e7e5,rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+P01,opening_after_e4,FenAndLegalMoves,3,c7c6,e7e5,DeepSeek,true,,646,e7e5,rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+P02,sicilian_early,FenAndLegalMoves,1,d8b6,d7d6,DeepSeek,true,,749,d7d6,rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2
+P02,sicilian_early,FenOnly,1,d8b6,d7d6,DeepSeek,true,,810,d7d6,rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2
+P02,sicilian_early,FenOnly,2,g7g5,d7d6,DeepSeek,true,,814,d7d6,rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2
+P02,sicilian_early,FenAndLegalMoves,2,g7g5,d7d6,DeepSeek,true,,612,d7d6,rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2
+P02,sicilian_early,FenAndLegalMoves,3,b8a6,d7d6,DeepSeek,true,,779,d7d6,rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2
+P02,sicilian_early,FenOnly,3,b8a6,d7d6,DeepSeek,true,,688,d7d6,rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2
+P03,italian_middlegame,FenOnly,1,h1g1,e1g1,DeepSeek,true,,618,e1g1,r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+P03,italian_middlegame,FenAndLegalMoves,1,h1g1,e1g1,DeepSeek,true,,1083,e1g1,r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+P03,italian_middlegame,FenAndLegalMoves,2,c4d3,e1g1,DeepSeek,true,,725,e1g1,r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+P03,italian_middlegame,FenOnly,2,c4d3,d2d3,DeepSeek,true,,644,d2d3,r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+P03,italian_middlegame,FenOnly,3,c4d3,d2d3,DeepSeek,true,,671,d2d3,r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+P03,italian_middlegame,FenAndLegalMoves,3,c4d3,d1e2,Local Fallback,false,service error: error sending request,5003,,r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+P04,castling_rights,FenAndLegalMoves,1,a1a3,e1g1,DeepSeek,true,,719,e1g1,r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1
+P04,castling_rights,FenOnly,1,a1a3,e1g1,DeepSeek,true,,608,e1g1,r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1
+P04,castling_rights,FenOnly,2,a1a8,e1g1,DeepSeek,true,,1006,e1g1,r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1
+P04,castling_rights,FenAndLegalMoves,2,a1a8,e1g1,DeepSeek,true,,710,e1g1,r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1
+P04,castling_rights,FenAndLegalMoves,3,a1b1,e1g1,DeepSeek,true,,660,e1g1,r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1
+P04,castling_rights,FenOnly,3,a1b1,e1g1,DeepSeek,true,,593,e1g1,r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1
+P05,en_passant_tactic,FenOnly,1,c2c4,e5d6,DeepSeek,true,,691,e5d6,rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3
+P05,en_passant_tactic,FenAndLegalMoves,1,c2c4,e5d6,DeepSeek,true,,731,e5d6,rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3
+P05,en_passant_tactic,FenAndLegalMoves,2,d1g4,e5d6,DeepSeek,true,,820,e5d6,rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3
+P05,en_passant_tactic,FenOnly,2,d1g4,e5d6,DeepSeek,true,,889,e5d6,rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3
+P05,en_passant_tactic,FenOnly,3,h2h3,g2g3,Local Fallback,false,service error: error sending request,5003,,rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3
+P05,en_passant_tactic,FenAndLegalMoves,3,h2h3,e5d6,DeepSeek,true,,634,e5d6,rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3
+P06,promotion_endgame,FenAndLegalMoves,1,h1g1,a7a8q,DeepSeek,true,,760,a7a8q,7k/P7/8/8/8/8/8/7K w - - 0 1
+P06,promotion_endgame,FenOnly,1,h1g1,a7a8q,DeepSeek,true,,780,a7a8q,7k/P7/8/8/8/8/8/7K w - - 0 1
+P06,promotion_endgame,FenOnly,2,a7a8n,a7a8q,DeepSeek,true,,679,a7a8q,7k/P7/8/8/8/8/8/7K w - - 0 1
+P06,promotion_endgame,FenAndLegalMoves,2,a7a8n,a7a8q,DeepSeek,true,,592,a7a8q,7k/P7/8/8/8/8/8/7K w - - 0 1
+P06,promotion_endgame,FenAndLegalMoves,3,a7a8n,a7a8r,Local Fallback,false,service error: error sending request,5004,,7k/P7/8/8/8/8/8/7K w - - 0 1
+P06,promotion_endgame,FenOnly,3,a7a8n,a7a8q,DeepSeek,true,,713,a7a8q,7k/P7/8/8/8/8/8/7K w - - 0 1
+P07,pinned_rook_defense,FenOnly,1,e2e3,e2e8,DeepSeek,true,,587,e2e8,4r2k/8/8/8/8/8/4R3/4K3 w - - 0 1
+P07,pinned_rook_defense,FenAndLegalMoves,1,e2e3,e2e8,DeepSeek,true,,539,e2e8,4r2k/8/8/8/8/8/4R3/4K3 w - - 0 1
+P07,pinned_rook_defense,FenAndLegalMoves,2,e2e5,e2e8,DeepSeek,true,,851,e2e8,4r2k/8/8/8/8/8/4R3/4K3 w - - 0 1
+P07,pinned_rook_defense,FenOnly,2,e2e5,e2e8,DeepSeek,true,,862,e2e8,4r2k/8/8/8/8/8/4R3/4K3 w - - 0 1
+P07,pinned_rook_defense,FenOnly,3,e1d1,e2e8,DeepSeek,true,,614,e2e8,4r2k/8/8/8/8/8/4R3/4K3 w - - 0 1
+P07,pinned_rook_defense,FenAndLegalMoves,3,e1d1,e2e8,DeepSeek,true,,612,e2e8,4r2k/8/8/8/8/8/4R3/4K3 w - - 0 1
+P08,in_check_evasion,FenAndLegalMoves,1,d8e7,d8e7,DeepSeek,true,,723,d8e7,rnbqkbnr/pppp1p1p/6p1/4Q3/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 0 3
+P08,in_check_evasion,FenOnly,1,d8e7,d8e7,DeepSeek,true,,876,d8e7,rnbqkbnr/pppp1p1p/6p1/4Q3/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 0 3
+P08,in_check_evasion,FenOnly,2,f8e7,d8e7,DeepSeek,true,,596,d8e7,rnbqkbnr/pppp1p1p/6p1/4Q3/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 0 3
+P08,in_check_evasion,FenAndLegalMoves,2,f8e7,d8e7,DeepSeek,true,,780,d8e7,rnbqkbnr/pppp1p1p/6p1/4Q3/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 0 3
+P08,in_check_evasion,FenAndLegalMoves,3,f8e7,d8e7,DeepSeek,true,,977,d8e7,rnbqkbnr/pppp1p1p/6p1/4Q3/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 0 3
+P08,in_check_evasion,FenOnly,3,f8e7,d8e7,DeepSeek,true,,663,d8e7,rnbqkbnr/pppp1p1p/6p1/4Q3/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 0 3
+P09,mate_in_one,FenOnly,1,e1d2,a1a8,DeepSeek,true,,633,a1a8,6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1
+P09,mate_in_one,FenAndLegalMoves,1,e1d2,a1a8,DeepSeek,true,,935,a1a8,6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1
+P09,mate_in_one,FenAndLegalMoves,2,a1b1,a1a8,DeepSeek,true,,653,a1a8,6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1
+P09,mate_in_one,FenOnly,2,a1b1,a1a8,DeepSeek,true,,649,a1a8,6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1
+P09,mate_in_one,FenOnly,3,e1f2,a1a8,DeepSeek,true,,640,a1a8,6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1
+P09,mate_in_one,FenAndLegalMoves,3,e1f2,a1a8,DeepSeek,true,,691,a1a8,6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1
+P10,hanging_queen_tactic,FenAndLegalMoves,1,a2a3,g1f3,DeepSeek,true,,637,g1f3,rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 4
+P10,hanging_queen_tactic,FenOnly,1,a2a3,g1e2,Local Fallback,false,illegal candidate: b1c3,577,b1c3,rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 4
+P10,hanging_queen_tactic,FenOnly,2,f2f3,h2h3,Local Fallback,false,illegal candidate: b1c3,1061,b1c3,rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 4
+P10,hanging_queen_tactic,FenAndLegalMoves,2,f2f3,g1f3,DeepSeek,true,,709,g1f3,rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 4
+P10,hanging_queen_tactic,FenAndLegalMoves,3,c3b5,g1f3,DeepSeek,true,,646,g1f3,rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 4
+P10,hanging_queen_tactic,FenOnly,3,c3b5,c3d5,DeepSeek,true,,592,c3d5,rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 4
