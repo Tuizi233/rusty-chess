@@ -97,8 +97,8 @@ Both prompts scored `3/3` (`100.0%`) on `P09` mate-in-one (`a1a8`). Providing th
 ## Documentation & Specifications
 
 - **Project Site & Rustdoc (GitHub Pages)**: <https://tuizi233.github.io/rusty-chess/>
-  - [`chess_core`](https://tuizi233.github.io/rusty-chess/doc/chess_core/index.html)
-  - [`chess_ai`](https://tuizi233.github.io/rusty-chess/doc/chess_ai/index.html)
-  - [`chess_app`](https://tuizi233.github.io/rusty-chess/doc/chess_app/index.html)
-  - [`chess_bench`](https://tuizi233.github.io/rusty-chess/doc/chess_bench/index.html)
+  - [`chess_core`](https://tuizi233.github.io/rusty-chess/chess_core/index.html)
+  - [`chess_ai`](https://tuizi233.github.io/rusty-chess/chess_ai/index.html)
+  - [`chess_app`](https://tuizi233.github.io/rusty-chess/chess_app/index.html)
+  - [`chess_bench`](https://tuizi233.github.io/rusty-chess/chess_bench/index.html)
 - **Architecture & Acceptance Spec**: [ARCHITECTURE.md](ARCHITECTURE.md)
