@@ -37,22 +37,16 @@ jobs:
       - name: Assemble GitHub Pages site
         run: |
           mkdir -p _site
-          cp -r target/doc/* _site/
-          cat <<'EOF' > _site/index.html
-          <!DOCTYPE html>
-          <html lang="en">
-          <head>
-            <meta charset="utf-8" />
-            <meta http-equiv="refresh" content="0; url=chess_core/index.html" />
-            <script>window.location.replace("chess_core/index.html");</script>
-            <title>Rusty Chess Rustdoc</title>
-          </head>
-          <body>
-            <p>Redirecting to <a href="chess_core/index.html">chess_core documentation</a>...</p>
-          </body>
-          </html>
-          EOF
+          cp -R target/doc/. _site/
+          cp docs/index.html _site/index.html
+          if [ -d docs/assets ]; then
+            cp -R docs/assets _site/assets
+          fi
           touch _site/.nojekyll
+          for crate in chess_core chess_ai chess_app chess_bench; do
+            test -s "_site/$crate/index.html"
+          done
+          test -s _site/index.html
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
