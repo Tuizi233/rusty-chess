@@ -1,5 +1,9 @@
 # Rusty Chess
 
+**35-380 · Group 4 · Project 4**
+
+See [Windows build and run instructions](BUILD.md) and the [project report](REPORT.md).
+
 A Rust 2024 desktop chess application and reproducible LLM benchmark exploring how large language models (DeepSeek) interact with deterministic chess rules (`shakmaty`) via **FEN** snapshots and **UCI** move validation.
 
 ## Workspace Architecture
@@ -23,7 +27,7 @@ flowchart LR
 
 ### `chess-core`: Rules & FEN Integrity
 - **Lossless Six-Field Standard FEN**: `Game::from_fen` enforces exact six-field standard FEN syntax, rejecting non-standard variants, overflowed counters, duplicate castling flags, and fullmove numbers below 1.
-- **Complete Chess Rules**: Castling (including blocking castling through check), en passant capture and expiration, all four pawn promotions (`q`/`r`/`b`/`n`), checkmate, stalemate, and insufficient material.
+- **Supported rules**: Castling (including blocking castling through check), en passant capture and expiration, all four pawn promotions (`q`/`r`/`b`/`n`), checkmate, stalemate, and insufficient material.
 - **FIDE Draw Handling**:
   - Voluntary claims for **Threefold Repetition** and the **50-Move Rule**—both on the current position and **before playing an intended move** (`Claim by Intended Move…`) without executing that move or altering board history.
   - Automatic termination for **Fivefold Repetition** and the **75-Move Rule**, with checkmate taking priority over draw rules.
@@ -37,18 +41,17 @@ flowchart LR
 ### `chess-app`: Desktop GUI & Turn Coordinator
 - **Pure Vector Rendering**: Procedural chess pieces drawn via `egui::Painter` with no external image or font dependencies.
 - **Responsive Async Turns**: Background worker thread for AI requests with generation tracking (`request_generation`) so resetting or loading a FEN mid-turn discards stale AI responses.
-- **Demo & Inspection Controls**: Built-in presets (`Standard Opening`, `Castling (e1g1)`, `En Passant (e5d6)`, `Promotion (a7a8q)`, `50-Move Claim`, `Checkmate / Stalemate`), custom FEN input, `Simulate timeout (demo)` toggle for offline loopback timeout demonstrations, and one-shot `Retry Local Move` without changing the selected opponent mode.
+- **Demo & Inspection Controls**: Built-in presets (`Standard Opening`, `Castling (e1g1)`, `En Passant (e5d6)`, `Promotion (a7a8)`, `Stalemate`, `50-Move Claim`), custom FEN input, masked in-memory **API key** and optional **Model** inputs under **DeepSeek API** (never persisted to disk), `Simulate timeout (demo)` for loopback demonstrations, and one-shot `Retry Local Move` without changing the selected opponent mode.
 
 ## Quick Start & Verification
 
 ### Run the Desktop App
 
 ```powershell
-# Optional: enable live DeepSeek moves (omit to run offline with automatic fallback)
-$env:DEEPSEEK_API_KEY = "your-api-key"
-
 cargo run --locked -p chess-app
 ```
+
+Start in **Local AI** for offline play. For live moves, choose **DeepSeek API** in the desktop sidebar and enter a key before moving. The masked key and optional model override environment settings until cleared or the app closes. **New Game** preserves both. **Clear key** restores any environment key. See the [desktop instructions](BUILD.md#optional-online-opponent) for online and simulated turns. The live benchmark CLI requires its own environment key.
 
 Optional environment variables for `chess-ai`:
 - `DEEPSEEK_API_KEY`: API token for DeepSeek Chat Completions.
@@ -92,7 +95,7 @@ Recorded across 60 live requests (`P01`–`P10`, 3 trials per prompt, 8000 ms ti
 | `FenAndLegalMoves` | 28/30 (93.3%) | 28/28 (100.0%) | 2 (2 service, 0 invalid/illegal) | 721.0 ms (mean 1013.2 ms) | 15/28 (53.6%) | 198.8 (25) |
 | `RandomLocal` | — | — | — | — | 1/30 (3.3%) | 417.9 (26) |
 
-Both prompts scored `3/3` (`100.0%`) on `P09` mate-in-one (`a1a8`). Providing the legal UCI list eliminated formatting and illegal-candidate hallucinations completely (`100.0%` conditional legality vs. `93.1%` for `FenOnly`).
+Both prompts found the mate on P09 (`a1a8`) in 3/3 trials. With the legal move list, all 28 model replies were legal and two requests failed. FEN alone produced two illegal moves but agreed with Stockfish more often among accepted replies. These results describe this ten-position sample.
 
 ## Documentation & Specifications
 
@@ -101,4 +104,4 @@ Both prompts scored `3/3` (`100.0%`) on `P09` mate-in-one (`a1a8`). Providing th
   - [`chess_ai`](https://tuizi233.github.io/rusty-chess/chess_ai/index.html)
   - [`chess_app`](https://tuizi233.github.io/rusty-chess/chess_app/index.html)
   - [`chess_bench`](https://tuizi233.github.io/rusty-chess/chess_bench/index.html)
-- **Architecture & Acceptance Spec**: [ARCHITECTURE.md](ARCHITECTURE.md)
+- **Architecture & Acceptance Spec**: [ARCHITECTURE.md](https://github.com/Tuizi233/rusty-chess/blob/main/ARCHITECTURE.md)

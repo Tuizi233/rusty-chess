@@ -1,7 +1,7 @@
-//! Core chess game state and FIDE rules (Owner A).
+//! Chess positions, legal moves and draw claims for Rusty Chess.
 //!
-//! Wraps [`shakmaty`] to provide a queryable, mutable game model for the UI
-//! (Owner B) and reproducible test positions for AI experiments (Owner C).
+//! Wraps [shakmaty](https://docs.rs/shakmaty/0.30.3/shakmaty/) to provide a game model
+//! for the desktop board and reproducible positions for AI experiments.
 //! Two wire formats are shared across the workspace:
 //!
 //! - **FEN** describes a complete position: side to move, castling rights, en passant target square, and move clocks. See [`PositionView::fen`].

@@ -7,7 +7,7 @@
 use std::sync::mpsc::{self, TryRecvError};
 use std::thread;
 
-use chess_ai::{AiDecision, AiError, AiMode, AiRequest};
+use chess_ai::{AiDecision, AiError, AiMode, AiRequest, DeepSeekConfig};
 use chess_core::{
     ClaimError, Color, DrawClaimReason, FenError, Game, GameStatus, PositionView, Role,
 };
@@ -94,6 +94,8 @@ pub struct GameController {
     game: Game,
     snapshot: PositionView,
     ai_mode: AiMode,
+    api_key_override: Option<String>,
+    model_override: Option<String>,
     simulate_timeout: bool,
     move_counter: u32,
     request_generation: u64,
@@ -120,6 +122,8 @@ impl GameController {
             game,
             snapshot,
             ai_mode: AiMode::Local,
+            api_key_override: None,
+            model_override: None,
             simulate_timeout: false,
             move_counter: 0,
             request_generation: 0,
@@ -179,6 +183,44 @@ impl GameController {
     /// Toggle controllable timeout simulation for DeepSeek demonstration.
     pub fn set_simulate_timeout(&mut self, enabled: bool) {
         self.simulate_timeout = enabled;
+    }
+
+    /// Set or clear an in-memory session API key override for DeepSeek requests.
+    ///
+    /// Whitespace-only strings clear the override so environment configuration is used instead.
+    pub fn set_deepseek_api_key(&mut self, api_key: &str) {
+        let trimmed = api_key.trim();
+        self.api_key_override = (!trimmed.is_empty()).then(|| trimmed.to_string());
+    }
+
+    /// Whether a non-empty API key was entered for the current GUI session.
+    pub fn has_session_api_key(&self) -> bool {
+        self.api_key_override.is_some()
+    }
+
+    /// Whether an API key is available from either the current session or `DEEPSEEK_API_KEY`.
+    pub fn has_deepseek_api_key(&self) -> bool {
+        self.api_key_override.is_some() || chess_ai::has_deepseek_api_key()
+    }
+
+    /// Set or clear an in-memory session model override for DeepSeek requests.
+    ///
+    /// Whitespace-only strings clear the override so `DEEPSEEK_MODEL` or the default applies.
+    pub fn set_deepseek_model(&mut self, model: &str) {
+        let trimmed = model.trim();
+        self.model_override = (!trimmed.is_empty()).then(|| trimmed.to_string());
+    }
+
+    /// Build the effective [`DeepSeekConfig`] combining environment defaults with session overrides.
+    pub fn effective_deepseek_config(&self) -> DeepSeekConfig {
+        let mut config = DeepSeekConfig::from_env();
+        if let Some(key) = &self.api_key_override {
+            config.api_key = Some(key.clone());
+        }
+        if let Some(model) = &self.model_override {
+            config.model = model.clone();
+        }
+        config
     }
 
     /// Claim an eligible draw (`ThreefoldRepetition` or `FiftyMoveRule`) on the current board.
@@ -388,6 +430,13 @@ impl GameController {
     where
         F: FnOnce(u64, AiMode, AiRequest) -> mpsc::Receiver<Result<AiDecision, AiError>>,
     {
+        self.start_turn(|_, generation, mode, request| spawn(generation, mode, request))
+    }
+
+    fn start_turn<F>(&mut self, spawn: F) -> bool
+    where
+        F: FnOnce(&Self, u64, AiMode, AiRequest) -> mpsc::Receiver<Result<AiDecision, AiError>>,
+    {
         if self.snapshot.status != GameStatus::Ongoing
             || self.snapshot.turn != Color::Black
             || self.snapshot.legal_moves.is_empty()
@@ -414,7 +463,7 @@ impl GameController {
         } else {
             self.ai_mode
         };
-        let rx = spawn(generation, mode, request);
+        let rx = spawn(self, generation, mode, request);
         self.pending_ai = Some(PendingAi {
             generation,
             mode,
@@ -425,14 +474,20 @@ impl GameController {
 
     /// Dispatch a background thread for the active AI mode and invoke `on_done` when finished.
     pub fn maybe_start_ai(&mut self, on_done: impl FnOnce() + Send + 'static) -> bool {
-        let simulate_timeout = self.simulate_timeout;
-        self.maybe_start_ai_with(move |_gen, mode, request| {
+        self.start_turn(move |controller, _gen, mode, request| {
+            let simulate_timeout = mode == AiMode::DeepSeek && controller.simulate_timeout;
+            // Only copy session credentials when dispatching an actual online turn.
+            let config = if mode == AiMode::DeepSeek && !simulate_timeout {
+                controller.effective_deepseek_config()
+            } else {
+                DeepSeekConfig::default()
+            };
             let (tx, rx) = mpsc::channel();
             thread::spawn(move || {
-                let result = if mode == AiMode::DeepSeek && simulate_timeout {
+                let result = if simulate_timeout {
                     chess_ai::simulate_timeout(&request)
                 } else {
-                    chess_ai::choose_move(mode, &request)
+                    chess_ai::choose_move_with_config(mode, &request, &config)
                 };
                 let _ = tx.send(result);
                 on_done();
@@ -983,5 +1038,41 @@ mod tests {
         assert!(c.intended_draws().is_empty());
         assert_eq!(c.snapshot().fen, before.fen);
         assert!(c.last_move().is_none());
+    }
+
+    #[test]
+    fn session_api_key_and_model_override_survive_reset_and_clear_on_blank() {
+        let mut c = GameController::new();
+        assert!(!c.has_session_api_key());
+
+        c.set_deepseek_api_key("  test-session-key  ");
+        c.set_deepseek_model("  deepseek-chat  ");
+        assert!(c.has_session_api_key());
+        assert!(c.has_deepseek_api_key());
+        let cfg = c.effective_deepseek_config();
+        assert_eq!(cfg.api_key.as_deref(), Some("test-session-key"));
+        assert_eq!(cfg.model, "deepseek-chat");
+
+        c.reset();
+        assert!(c.has_session_api_key());
+        assert_eq!(
+            c.effective_deepseek_config().api_key.as_deref(),
+            Some("test-session-key")
+        );
+        assert_eq!(c.effective_deepseek_config().model, "deepseek-chat");
+
+        c.load_fen("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1")
+            .unwrap();
+        assert!(c.has_session_api_key());
+        assert_eq!(
+            c.effective_deepseek_config().api_key.as_deref(),
+            Some("test-session-key")
+        );
+        assert_eq!(c.effective_deepseek_config().model, "deepseek-chat");
+
+        c.set_deepseek_api_key("   ");
+        c.set_deepseek_model("   ");
+        assert!(!c.has_session_api_key());
+        assert_eq!(c.effective_deepseek_config(), DeepSeekConfig::from_env());
     }
 }

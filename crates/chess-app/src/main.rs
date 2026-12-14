@@ -1,4 +1,4 @@
-//! Desktop GUI entry point for Rusty Chess (Owner B).
+//! Desktop GUI entry point for Rusty Chess.
 
 mod pieces;
 
@@ -49,6 +49,8 @@ struct RustyChessApp {
     selected: Option<String>,
     fen_input: String,
     fen_error: Option<String>,
+    api_key_input: String,
+    model_input: String,
     draw_dialog: Option<IntendedDrawDialog>,
 }
 
@@ -157,8 +159,13 @@ impl RustyChessApp {
             });
 
             if self.controller.ai_mode() == AiMode::DeepSeek {
-                if chess_ai::has_deepseek_api_key() {
-                    ui.colored_label(Color32::from_rgb(90, 200, 120), "API key: detected");
+                if self.controller.has_session_api_key() {
+                    ui.colored_label(
+                        Color32::from_rgb(90, 200, 120),
+                        "API key: entered (session only)",
+                    );
+                } else if chess_ai::has_deepseek_api_key() {
+                    ui.colored_label(Color32::from_rgb(90, 200, 120), "API key: detected (env)");
                 } else {
                     ui.colored_label(
                         Color32::from_rgb(230, 175, 65),
@@ -168,6 +175,45 @@ impl RustyChessApp {
 
                 let mut sim_timeout = self.controller.simulate_timeout();
                 ui.add_enabled_ui(!thinking, |ui| {
+                    ui.add_space(2.0);
+                    ui.label("API key (memory only):");
+                    let key_field = ui.add(
+                        egui::TextEdit::singleline(&mut self.api_key_input)
+                            .id_salt("deepseek-session-key")
+                            .password(true)
+                            .hint_text("Paste key or use env var...")
+                            .desired_width(f32::INFINITY),
+                    );
+                    let clear =
+                        !self.api_key_input.is_empty() && ui.small_button("Clear key").clicked();
+                    if clear || key_field.changed() {
+                        if clear {
+                            self.api_key_input.clear();
+                        }
+                        self.controller.set_deepseek_api_key(&self.api_key_input);
+                        // Masking hides the text but egui still records edits for Undo.
+                        if let Some(mut state) = egui::TextEdit::load_state(ui.ctx(), key_field.id)
+                        {
+                            state.clear_undoer();
+                            egui::TextEdit::store_state(ui.ctx(), key_field.id, state);
+                        }
+                    }
+
+                    ui.add_space(2.0);
+                    ui.label("Model (optional):");
+                    if ui
+                        .add(
+                            egui::TextEdit::singleline(&mut self.model_input)
+                                .id_salt("deepseek-session-model")
+                                .hint_text("Env or deepseek-flash")
+                                .desired_width(f32::INFINITY),
+                        )
+                        .changed()
+                    {
+                        self.controller.set_deepseek_model(&self.model_input);
+                    }
+
+                    ui.add_space(2.0);
                     if ui
                         .checkbox(&mut sim_timeout, "Simulate timeout (demo)")
                         .changed()

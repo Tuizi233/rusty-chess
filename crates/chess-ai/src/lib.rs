@@ -1,4 +1,4 @@
-//! Chess opponent and move suggestion logic (Owner C).
+//! Local and DeepSeek opponents for Rusty Chess.
 //!
 //! Provides a unified [`choose_move`] entry point supporting both offline random
 //! legal move selection ([`AiMode::Local`]) and DeepSeek Chat Completions

@@ -1107,10 +1107,16 @@ cargo run --locked -p chess-app --bin chess_bench -- --mode mock --trials 3</cod
         <div class="card">
           <h3>Optional Live DeepSeek API &amp; Windows Package</h3>
           <p>
-            Online play and live benchmark runs stay disabled unless you export <code>DEEPSEEK_API_KEY</code> in your own local shell session (never store keys in web pages, screenshots, or config files):
+            In the desktop app, choose <strong>DeepSeek API</strong> and enter a key in the masked
+            <strong>API key (memory only)</strong> field. Leave <strong>Model</strong> blank to use the
+            configured default. The app keeps these entries for this session, including new games.
+            <strong>Clear key</strong> restores the environment setting, if present.
           </p>
-          <pre><code>$env:DEEPSEEK_API_KEY = "&lt;your-local-api-key&gt;"
-cargo run --locked -p chess-app</code></pre>
+          <p style="margin-top:0.85rem;">
+            The live command-line benchmark requires <code>DEEPSEEK_API_KEY</code> in its own
+            environment. Live requests may incur charges. For an offline demo, select
+            <strong>Simulate timeout (demo)</strong> before moving. No key is required.
+          </p>
           <p style="margin-top:0.85rem;">
             Prebuilt Windows x64 package (source, build instructions, and <code>bin\chess-app.exe</code>):
             <a class="text-link" href="https://tuizi233.github.io/site/4/project.zip">project.zip</a>.
